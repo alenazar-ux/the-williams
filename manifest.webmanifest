@@ -1,0 +1,39 @@
+{
+ "name": "The Williams",
+ "short_name": "The Williams",
+ "description": "Drei Geschwister jagen ihren Hund Gunner über den Jahrmarkt: Budenstraße, Achterbahn, Spiegelkabinett, Autoscooter und fünf Kirmesspiele.",
+ "lang": "de",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#7a1c2c",
+ "theme_color": "#7a1c2c",
+ "categories": [
+  "games",
+  "kids"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

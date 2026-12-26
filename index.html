@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>The Williams</title>
+<meta name="description" content="Drei Geschwister jagen ihren Hund Gunner über den Jahrmarkt: Budenstraße, Achterbahn, Spiegelkabinett, Autoscooter und fünf Kirmesspiele.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="The Williams">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="The Williams">
+<meta property="og:description" content="Drei Geschwister jagen ihren Hund Gunner über den Jahrmarkt: Budenstraße, Achterbahn, Spiegelkabinett, Autoscooter und fünf Kirmesspiele.">
+<meta property="og:image" content="https://alenazar-ux.github.io/the-williams/cover.jpg">
+<meta property="og:url" content="https://alenazar-ux.github.io/the-williams/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#7a1c2c">
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#2a1410;--cream:#fff6e6;--red:#c4242f;--green:#0f7a54;--gold:#ffc81f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#7a1c2c;color:var(--ink);font:800 17px/1.35 Nunito,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#stage{position:fixed;left:0;top:0;overflow:hidden;transform-origin:0 0;touch-action:none}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+h1,h2,.big,.num{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.knopf{position:absolute;font:inherit;bottom:14px;width:66px;height:66px;border:3px solid #fff6e6;border-radius:50%;background:#2a141066;color:#fff6e6;display:grid;place-items:center;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer;transition:opacity .6s}
+.knopf svg{width:32px;fill:#fff6e6;pointer-events:none}.knopf.an{background:#ffc81fcc;transform:scale(.93)}
+.blass .knopf{opacity:.34}.tast .knopf{opacity:0}.blass .knopf.an,.blass .knopf.ruft,.tast .knopf.ruft{opacity:1}
+#zone{position:absolute;inset:0;touch-action:none}
+#kl{left:max(14px,var(--sl))}#kr{left:calc(max(14px,var(--sl)) + 90px)}
+#kt{right:max(14px,var(--sr));border:0;background:conic-gradient(#ffc81f calc(var(--c,1)*360deg),#fff6e640 0)}#ks{right:calc(max(14px,var(--sr)) + 84px)}
+#kt::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#4a2a22}#kt svg{position:relative}
+#kt.kalt svg{opacity:.45}#kt.ruft{animation:ruft .5s infinite alternate}
+@keyframes ruft{to{transform:scale(1.16);box-shadow:0 0 0 8px #ffc81f88}}
+.hud{position:absolute;top:14px;pointer-events:none;color:#fff;text-shadow:0 3px 0 #2a1410,0 0 6px #2a1410}
+#hl{left:max(18px,var(--sl));display:grid;gap:6px}
+.ruhe .knopf,.ruhe #kb{display:none}#bh{left:max(18px,var(--sl));display:flex;gap:10px;font-size:23px;text-shadow:none}#bh span{background:#2a1410c9;border-radius:20px;padding:9px 16px}
+#kb{position:absolute;left:50%;bottom:26px;width:min(46%,520px);height:38px;transform:translateX(-50%);border-radius:21px;border:4px solid var(--cream);background:linear-gradient(90deg,#c4242f,#f28a1e 26%,#ffd23f 38%,#19a05a 45%,#19a05a 55%,#ffd23f 62%,#f28a1e 74%,#c4242f);pointer-events:none}#kbm{position:absolute;top:-13px;bottom:-13px;width:12px;margin-left:-6px;border-radius:6px;background:#fff;border:3px solid var(--ink)}
+#zs{display:flex;gap:6px;margin-bottom:6px}#zs svg{width:44px;fill:#2a141026}#zs .an{fill:var(--gold);stroke:var(--ink);stroke-width:1.4}#hl.dunkel{background:#0c1030b8;border-radius:24px;padding:8px 14px}#herzen,#kn{display:flex;gap:5px}#herzen svg{width:34px;height:32px;overflow:visible}#kn svg{width:29px;height:29px;overflow:visible}
+#muenz{font-size:26px;display:flex;align-items:center;gap:7px}#muenz svg{width:27px}
+#weg{position:absolute;top:22px;left:50%;width:min(230px,26%);height:12px;margin-left:calc(min(230px,26%)/-2);border-radius:7px;background:#2a1410aa;pointer-events:none}
+#weg i{position:absolute;top:-5px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#12a06f;border:3px solid #fff}
+#weg b{position:absolute;right:-6px;top:-8px;width:26px;height:26px}
+#wo{position:absolute;top:42%;width:58px;height:58px;border-radius:50%;background:var(--gold);display:grid;place-items:center;pointer-events:none}#wo svg{width:34px;fill:var(--ink)}
+#ruf{position:absolute;left:4%;right:4%;top:22%;text-align:center;font-size:clamp(44px,15vmin,110px);color:#fff;text-shadow:0 5px 0 #2a1410,0 0 10px #2a1410;pointer-events:none}
+#ruf.lang{font-size:clamp(25px,7.4vmin,58px);top:20%}#ruf.pop{animation:pop .3s}
+@keyframes pop{from{transform:scale(.4)}70%{transform:scale(1.12)}}
+.go{font:400 28px/1 "Lilita One",Nunito,sans-serif;min-height:60px;padding:0 28px;border:0;border-radius:32px;background:var(--green);color:#fff;box-shadow:0 5px 0 #084a32;cursor:pointer}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #084a32}
+.zwei{background:#fff;color:var(--ink);box-shadow:0 5px 0 #2a141033;font-size:20px;padding:0 17px;min-height:54px}
+button:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
+.ecke{position:absolute;top:14px;right:max(18px,var(--sr));display:flex;gap:8px;z-index:3}
+.ecke button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#fff6e6dd;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#pause{width:44px;padding:0;display:grid;place-items:center}#pause svg{width:20px;fill:var(--ink)}.spielt #ton,.spielt #voll{display:none}.spielt #pause{background:#2a141066}.spielt #pause svg{fill:#fff6e6}
+#cover{position:absolute;left:max(4vw,22px,var(--sl));top:50%;transform:translateY(-50%);display:grid;gap:clamp(16px,6vmin,46px);justify-items:start}
+.logo{font:400 clamp(42px,18vmin,180px)/.88 "Lilita One",Nunito,sans-serif;transform:rotate(-5deg) skewX(-7deg);text-transform:uppercase;padding:.06em}
+.logo span{display:block;color:#ffc81f;-webkit-text-stroke:.13em #2a1410;paint-order:stroke fill;text-shadow:.05em .09em 0 #c4242f}
+.logo span+span+span{margin-left:.3em}.logo span:first-child{font-size:.36em;line-height:1.05;color:var(--cream);text-shadow:.06em .11em 0 #0f7a54;margin-bottom:.12em}
+#spielen{background:var(--red);box-shadow:0 6px 0 #7d1119;font-size:32px;min-height:70px;padding:0 44px}
+#start{position:absolute;inset:0}
+#start h1{position:absolute;left:max(20px,var(--sl));top:16px;font-size:clamp(25px,8.6vmin,52px);color:var(--cream);text-shadow:0 4px 0 var(--ink),0 0 8px var(--ink)}
+.wer{position:absolute;top:17%;bottom:12px;transform:translateX(-50%);border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;font:inherit;color:var(--ink);cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.wer b{font:400 clamp(21px,6.4vmin,34px)/1.1 "Lilita One",Nunito,sans-serif;background:var(--cream);border-radius:16px 16px 0 0;padding:7px 6px 0}
+.wer span{font-size:13px;line-height:1.2;background:var(--cream);border-radius:0 0 16px 16px;padding:0 6px 8px;min-height:40px}
+.wer[aria-pressed=true] b,.wer[aria-pressed=true] span{background:var(--gold)}.wer:focus-visible{outline-offset:-3px;border-radius:18px}
+#seite{position:absolute;right:max(16px,var(--sr));bottom:12px;width:min(35%,330px);display:grid;gap:10px}
+#reiter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#2a1410b8;border-radius:22px;padding:4px}#reiter button{min-height:40px;border:0;border-radius:18px;background:none;color:var(--cream);font:inherit;font-size:15px;padding:0 4px;cursor:pointer}#reiter [aria-selected=true]{background:var(--cream);color:var(--ink)}
+#wahl.drei{grid-template-columns:repeat(3,minmax(0,1fr))}#wahl em{display:flex;position:absolute;top:-7px;right:-4px}#wahl em svg{width:16px;height:16px;fill:var(--gold);stroke:var(--ink);stroke-width:2}
+#wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#wahl button{position:relative;height:clamp(48px,14vmin,62px);border:3px solid transparent;border-radius:14px;color:#fff;font:800 13px/1.05 Nunito,system-ui,sans-serif;display:grid;justify-items:center;align-content:center;gap:3px;padding:0 2px;cursor:pointer}
+#wahl svg{width:22px;height:22px}#wahl [aria-pressed=true]{border-color:var(--cream);box-shadow:0 0 0 4px var(--red)}
+#wahl i{position:absolute;right:-5px;top:-6px;width:19px;height:19px;border-radius:50%;background:var(--gold);border:3px solid var(--cream)}
+#los{width:100%}
+.tafel{position:absolute;left:max(4vw,18px,var(--sl));top:50%;transform:translateY(-50%);width:min(470px,58%);padding:20px 24px 24px;border-radius:26px;background:var(--cream);box-shadow:0 8px 0 #2a141055;max-height:96%;overflow:auto}
+.tafel h2{font-size:clamp(28px,9vmin,44px);text-wrap:balance}.tafel p{margin:8px 0 16px}.zeile{display:flex;flex-wrap:wrap;gap:12px}
+#lade{position:absolute;inset:0;background:#7a1c2c;color:var(--cream);display:grid;place-items:center;font-size:34px;z-index:4}
+#melo{position:absolute;inset:0;z-index:5;background:#fff6e6;display:grid;place-items:center;transition:opacity .45s,visibility .45s}#melo.weg{opacity:0;visibility:hidden;pointer-events:none}
+#melo div{font:400 clamp(54px,24vmin,220px)/.9 "Lilita One",Nunito,sans-serif;text-align:center;white-space:nowrap}
+#melo span{display:inline-block;animation:melo .5s cubic-bezier(.3,1.7,.5,1) backwards}
+@keyframes melo{from{transform:translateY(-1.2em) rotate(-25deg);opacity:0}}
+.hoch #cover{top:auto;bottom:5%;transform:none}.hoch .logo{font-size:14.5vw}.hoch .tafel{width:calc(100% - 36px)}
+.hoch #start h1{font-size:7vw;top:70px}.hoch .wer{top:20%;bottom:290px}.hoch #seite{width:auto;left:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <canvas id="c" aria-label="Jahrmarkt-Spiel mit Logan, Braiden und Nilah"></canvas>
+ <div id="spiel" hidden>
+  <div id="zone"></div>
+  <button class="knopf" id="kl" data-k="l" aria-label="Nach links"><svg viewBox="0 0 24 24"><path d="M16 3v18L4 12z"/></svg></button>
+  <button class="knopf" id="kr" data-k="r" aria-label="Nach rechts"><svg viewBox="0 0 24 24"><path d="M8 3v18l12-9z"/></svg></button>
+  <button class="knopf" id="kt" data-k="t"><svg viewBox="0 0 24 24"></svg></button>
+  <button class="knopf" id="ks" data-k="s"><svg viewBox="0 0 24 24"></svg></button>
+  <div class="hud" id="hl"><div id="herzen"></div><div id="kn"></div><div class="num" id="muenz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc81f" stroke="#2a1410" stroke-width="2.500"/><path d="M12 6v12" stroke="#c98a00" stroke-width="3.500" stroke-linecap="round"/></svg><span id="mz">0</span></div></div>
+  <div class="hud num" id="bh" hidden><span id="bp"></span><span id="bw"></span></div>
+  <div id="kb" hidden><i id="kbm"></i></div>
+  <div id="weg"><b><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#fff6e6" stroke="#2a1410" stroke-width="2"/><ellipse cx="5.500" cy="12" rx="3" ry="6" fill="#a9622c"/><ellipse cx="20.500" cy="12" rx="3" ry="6" fill="#a9622c"/><circle cx="10" cy="11" r="1.600"/><circle cx="16" cy="11" r="1.600"/><ellipse cx="13" cy="16" rx="2.400" ry="1.800"/></svg></b><i></i></div>
+  <div id="wo" hidden><svg viewBox="0 0 24 24"><path d="M8 3v18l12-9z"/></svg></div>
+ </div>
+ <div id="ruf" class="big" role="status"></div>
+ <section id="cover"><div class="logo"><span>Logan, Braiden &amp; Nilah</span><span>The</span><span>Williams</span></div><button class="go" id="spielen">Spielen</button></section>
+ <section id="start" hidden><h1>Wer bist du von den dreien?</h1><button class="wer" id="wer0"></button><button class="wer" id="wer1"></button><button class="wer" id="wer2"></button><div id="seite"><div id="reiter" role="tablist"><button id="rj" role="tab">Die Jagd</button><button id="rk" role="tab">Kirmesspiele</button></div><div id="wahl"></div><button class="go" id="los">Los geht's!</button></div></section>
+ <section class="tafel" id="ziel" hidden><div id="zs" role="img" hidden></div><h2 id="zt"></h2><p id="zp"></p><div class="zeile"><button class="go" id="weiter">Hinterher!</button><button class="go zwei" id="kirmes">Erst ein Kirmesspiel</button><button class="go zwei" id="noch">Nochmal</button><button class="go zwei" id="menue">Auswahl</button></div></section>
+ <section class="tafel" id="halt" hidden><h2>Pause</h2><p>Gunner wartet auf euch.</p><div class="zeile"><button class="go" id="fort">Weiter!</button><button class="go zwei" id="nochmal">Von vorn</button><button class="go zwei" id="raus">Auswahl</button></div></section>
+ <div class="ecke"><button id="pause" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button id="ton">Ton aus</button><button id="voll">Vollbild</button></div>
+ <div id="lade" class="big" hidden>Gleich geht's los …</div>
+ <div id="melo" aria-label="Melo Games"><div><span style="color:#e3342f;animation-delay:.05s">M</span><span style="color:#f7a400;animation-delay:.12s">e</span><span style="color:#13a06f;animation-delay:.19s">l</span><span style="color:#1f74c9;animation-delay:.26s">o</span><br><span style="color:#1f9bd6;animation-delay:.38s">G</span><span style="color:#ff5fa2;animation-delay:.45s">a</span><span style="color:#e3342f;animation-delay:.52s">m</span><span style="color:#f7a400;animation-delay:.59s">e</span><span style="color:#13a06f;animation-delay:.66s">s</span></div></div>
+</div>
+<script src="three.min.js"></script>
+<script src="matter.min.js"></script>
+<script src="gsap.min.js"></script>
+<script src="figuren.js"></script>
+<script src="stimmen.js"></script>
+<script src="spiel.js"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
