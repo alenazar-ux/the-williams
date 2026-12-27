@@ -11,7 +11,9 @@ const KOEPFE={
 };
 function Figuren(T){
 const V=(x,y,z)=>new T.Vector3(x,y,z);
-const mat=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.75,envMapIntensity:.1,...o});
+// Farben der Figuren etwas anheben, damit sie im tiefen Licht freundlich bleiben
+const hell=(c,k=.2)=>{const q=new T.Color(c);return q.lerp(q.clone().convertLinearToSRGB(),k)};
+const mat=(c,o={})=>{const m=new T.MeshStandardMaterial({color:typeof c=='string'?hell(c):c,roughness:.75,...o});m.envMapIntensity=1+(o.envMapIntensity??.1)*.45;return m};
 // Alles mit gleichem Material zu einem Netz zusammenfassen: läuft am Handy flüssiger
 const back=(g,ohne=[])=>{g.updateMatrixWorld(true);const inv=g.matrixWorld.clone().invert(),by=new Map,out=new T.Group();
  const geh=q=>{for(const c of q.children){if(ohne.includes(c))continue;if(c.isInstancedMesh){const k=c.clone();k.applyMatrix4(inv.clone().multiply(q.matrixWorld));out.add(k);continue}
@@ -27,7 +29,7 @@ const baueKopf=o=>{
  let seed=o.seed||7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
  const h=new T.Group(),add=(g,m,x=0,y=0,z=0)=>{const q=new T.Mesh(g,m);q.position.set(x,y,z);h.add(q);return q},ku=new T.SphereGeometry(1,28,20);
  const H=(m,x,y,z,a,b,c)=>{const q=add(ku,m,x,y,z);q.scale.set(a,b,c);return q};
- const hautC=new T.Color(o.haut),haut=mat('#fff',{vertexColors:true,roughness:.62,envMapIntensity:.15}),hautM=mat(o.haut,{roughness:.62,envMapIntensity:.15}),
+ const hautC=hell(o.haut,.4),haut=mat('#fff',{vertexColors:true,roughness:.62,envMapIntensity:.15}),hautM=mat(hautC,{roughness:.62,envMapIntensity:.15}),
   naseM=mat(hautC.clone().lerp(new T.Color('#b4552f'),.22),{roughness:.55,envMapIntensity:.15}),dunkel=mat('#0c0705',{roughness:.45,envMapIntensity:.5}),weiss=mat('#fffdf8',{roughness:.25,envMapIntensity:.4}),
   irisM=mat(o.iris,{roughness:.2}),ringM=mat('#1c0d06',{roughness:.25}),schwarz=mat('#050303',{roughness:.12,envMapIntensity:.6}),glanz=new T.MeshBasicMaterial({color:'#fff',toneMapped:false}),
   lippM=mat(o.lippF||hautC.clone().lerp(new T.Color('#7a2f25'),.35),{roughness:.45}),mundM=mat('#5b1218',{roughness:.7}),zungeM=mat('#d8656b',{roughness:.5}),zahnM=mat('#fffaf0',{roughness:.3});
@@ -95,10 +97,10 @@ const baueKopf=o=>{
  if(Z){for(let i=0;i<300;i++){const y=1-2*(i+.5)/300,a=i*2.39996,q=Math.sqrt(1-y*y),R=.2+rnd()*.09;locke(Math.cos(a)*q*R*1.15,.62+y*R,.56+Math.sin(a)*q*R,V(Math.cos(a)*q,y,Math.sin(a)*q),.95)}H(dunkel,0,.62,.56,.24,.21,.22);
   const g=add(new T.TorusGeometry(.12,.055,12,26),mat('#e8284a',{roughness:.6}),0,.47,.44);g.rotation.x=1.05;
   for(const x of [-1,1])for(let i=0;i<7;i++)locke(.44*x+rnd()*.03*x,.12-i*.062,-.13+rnd()*.03,V(x*.4,-1,-.2),.62)}
- const farb=['#080504','#120a07','#1d110a','#040303'].map(c=>new T.Color(c)),hm=mat('#fff',{roughness:.42,envMapIntensity:.7});
+ const farb=['#080504','#120a07','#1d110a','#040303'].map(c=>hell(c,.16)),hm=mat('#fff',{roughness:.42,envMapIntensity:.7});
  L.forEach((l,i)=>{const m=new T.InstancedMesh(form2[i],hm,l.length);l.forEach((x,j)=>{m.setMatrixAt(j,x);m.setColorAt(j,farb[rnd()*4|0])});m.castShadow=false;m.receiveShadow=true;h.add(m)});
  return back(h)};
-return {baueKopf,back,tausch,mat}}
+return {baueKopf,back,tausch,mat,hell}}
 
 // Licht von allen Seiten für glänzende Flächen
 function roomEnv(T,r){const es=new T.Scene();es.background=new T.Color('#4a4038');
@@ -108,7 +110,7 @@ return new T.PMREMGenerator(r).fromScene(es,.03).texture}
 
 // ---------- Körper
 function Koerper(T,F){
-const {mat,tausch,baueKopf}=F,V=(x,y,z)=>new T.Vector3(x,y,z);
+const {mat,tausch,baueKopf,hell}=F,V=(x,y,z)=>new T.Vector3(x,y,z);
 const mesh=(g,m,x,y,z,p)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const kap=(R,l,m,p)=>mesh(new T.CapsuleGeometry(R,l,6,16),m,0,-l/2,0,p),ku=new T.SphereGeometry(1,24,16);
 const kugel=(m,x,y,z,a,b,c,p)=>{const q=mesh(ku,m,x,y,z,p);q.scale.set(a,b,c);return q};
@@ -120,7 +122,7 @@ const pompon=()=>{const g=new T.Group(),P=[],N=[],C=[],c=[new T.Color('#ffffff')
  const m=new T.Mesh(b,mat('#fff',{vertexColors:true,side:T.DoubleSide,roughness:.4}));m.castShadow=true;g.add(m);return g};
 const baueFigur=o=>{const f=(x,d,r)=>x?.isMaterial?x:mat(x||d,{roughness:r}),g=new T.Group(),piv=new T.Group(),k=new T.Group(),oben=new T.Group();
  g.add(piv);piv.position.y=.95;piv.add(k);k.position.y=-.95;k.add(oben);oben.position.y=.66;
- const pu=f(o.pu,'#0b7a50',.92),pd=f(o.pd,'#07553a',.95),je=f(o.je,'#2f5f9c',.9),ha=mat(o.kopf.haut,{roughness:.62,envMapIntensity:.15}),ro=f(o.schuh,'#d8242f',.5),we=f(o.sohle,'#fff',.5),bd=f(o.band,'#fff',.5),fu=mat('#f4f1e8',{roughness:1});
+ const pu=f(o.pu,'#0b7a50',.92),pd=f(o.pd,'#07553a',.95),je=f(o.je,'#2f5f9c',.9),ha=mat(hell(o.kopf.haut,.4),{roughness:.62,envMapIntensity:.15}),ro=f(o.schuh,'#d8242f',.5),we=f(o.sohle,'#fff',.5),bd=f(o.band,'#fff',.5),fu=mat('#f4f1e8',{roughness:1});
  mesh(new T.LatheGeometry([[0,-.1],[.27,-.09],[.345,.02],[.35,.2],[.31,.4],[.22,.55],[.1,.62],[0,.63]].map(q=>new T.Vector2(...q)),32),pu,0,0,0,oben).scale.z=.86;
  mesh(new T.TorusGeometry(.325,.045,10,30),pd,0,-.06,0,oben).rotation.x=1.57;mesh(new T.TorusGeometry(.215,.085,12,30),pu,0,.58,.02,oben).rotation.x=1.5;
  kugel(pu,0,.45,.24,.29,.24,.14,oben);if(o.futter){mesh(new T.TorusGeometry(.2,.06,10,28),fu,0,.635,.03,oben).rotation.x=1.45;kugel(fu,0,.56,.27,.2,.12,.1,oben)}
